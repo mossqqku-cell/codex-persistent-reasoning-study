@@ -1,0 +1,242 @@
+[
+  {
+    "task": "A3",
+    "base": "A3",
+    "kind": "ladder",
+    "order": "MCP",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。回転、鏡映、そして3色の名前の一括置換（これらの組合せも可）で一致する塗り方を同一とみなすと、何通りありますか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "D1",
+    "base": "D1",
+    "kind": "ladder",
+    "order": "MCP",
+    "max_output_tokens": 6144,
+    "prompt": "How many permutations p of {1,...,9} have no fixed points? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "B2",
+    "base": "B2",
+    "kind": "ladder",
+    "order": "PCM",
+    "max_output_tokens": 6144,
+    "prompt": "正十二角形の12個の頂点を6組の順序のないペアに分け、各ペアを線分で結びます。交差を許し、6本のうちちょうど2本が正十二角形の辺となるようにします。12個の頂点を区別し、回転や鏡映で一致しても異なる分け方とすると、全部で何通りですか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "F3",
+    "base": "F3",
+    "kind": "ladder",
+    "order": "PCM",
+    "max_output_tokens": 6144,
+    "prompt": "A path starts at height 0 and takes 22 unit steps up or down, staying at heights 0 through 4 inclusive and ending at 0. A peak is an up step immediately followed by a down step. Count the step sequences with exactly five peaks, exactly three visits to 0 after the start (including the end), and sum of the 22 heights immediately BEFORE each step divisible by 7. Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "C1",
+    "base": "C1",
+    "kind": "ladder",
+    "order": "PMC",
+    "max_output_tokens": 6144,
+    "prompt": "頂点集合が {(i,j) | 1≤i≤2, 1≤j≤3, i,j は整数} で、マンハッタン距離1の2頂点を辺で結ぶ無向グラフを考えます。全域木はいくつありますか。対称なものも辺集合が異なれば別に数えます。計算結果だけを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "E2",
+    "base": "E2",
+    "kind": "ladder",
+    "order": "CMP",
+    "max_output_tokens": 6144,
+    "prompt": "A circle of 16 labelled positions has 8 red and 8 blue beads. No three cyclically consecutive beads have the same color. Beads of a color are indistinguishable. Do not identify rotations, reflections or color swaps. How many colorings are there? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "B3",
+    "base": "B3",
+    "kind": "ladder",
+    "order": "CMP",
+    "max_output_tokens": 6144,
+    "prompt": "正十二角形の12個の頂点を6組の順序のないペアに分け、各ペアを線分で結びます。交差を許し、6本のうちちょうど2本が正十二角形の辺となるようにします。回転と鏡映で一致する分け方を同一とみなすと、全部で何通りですか。計算結果だけを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "A1",
+    "base": "A1",
+    "kind": "ladder",
+    "order": "CPM",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗ります。隣接する頂点は必ず異なる色とします。各色の使用回数は自由です。頂点と色には名前があり、回転や鏡映などで一致しても区別すると何通りありますか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "F2",
+    "base": "F2",
+    "kind": "ladder",
+    "order": "MPC",
+    "max_output_tokens": 6144,
+    "prompt": "A path starts at height 0 and takes 22 unit steps up or down, staying at heights 0 through 4 inclusive and ending at 0. A peak is an up step immediately followed by a down step. How many such step sequences have exactly five peaks? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "D3",
+    "base": "D3",
+    "kind": "ladder",
+    "order": "PMC",
+    "max_output_tokens": 6144,
+    "prompt": "How many permutations p of {1,...,9} have no fixed points, exactly one cycle of length 2 in their disjoint cycle decomposition, exactly four indices i satisfying p(i)>i, and an odd number of inversions? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "E1",
+    "base": "E1",
+    "kind": "ladder",
+    "order": "PCM",
+    "max_output_tokens": 6144,
+    "prompt": "A circle of 16 labelled positions has 8 red and 8 blue beads. Beads of a color are indistinguishable. Do not identify rotations, reflections or color swaps. How many colorings are there? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "A3b",
+    "base": "A3",
+    "kind": "replication",
+    "order": "CPM",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。回転、鏡映、そして3色の名前の一括置換（これらの組合せも可）で一致する塗り方を同一とみなすと、何通りありますか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "C2",
+    "base": "C2",
+    "kind": "ladder",
+    "order": "MCP",
+    "max_output_tokens": 6144,
+    "prompt": "頂点集合が {(i,j) | 1≤i≤3, 1≤j≤4, i,j は整数} で、マンハッタン距離1の2頂点を辺で結ぶ無向グラフを考えます。辺 (1,1)–(1,2) と辺 (3,3)–(3,4) のうち、ちょうど一方を含む全域木はいくつありますか。対称なものも辺集合が異なれば別に数えます。計算結果だけを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "B1",
+    "base": "B1",
+    "kind": "ladder",
+    "order": "MPC",
+    "max_output_tokens": 6144,
+    "prompt": "正十二角形の12個の頂点を6組の順序のないペアに分け、各ペアを線分で結びます。交差を許します。12個の頂点を区別し、回転や鏡映で一致しても異なる分け方とすると、全部で何通りですか。計算結果だけを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "E3",
+    "base": "E3",
+    "kind": "ladder",
+    "order": "MPC",
+    "max_output_tokens": 6144,
+    "prompt": "A circle of 16 positions has 8 red and 8 blue beads. No three cyclically consecutive beads have the same color. No nonidentity rotation alone may preserve the coloring. Identify colorings related by rotations, reflections, swapping red and blue globally, or any combination of these. How many equivalence classes are there? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "A2",
+    "base": "A2",
+    "kind": "ladder",
+    "order": "PMC",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。頂点と色には名前があり、回転や鏡映などで一致しても区別すると何通りありますか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "D2",
+    "base": "D2",
+    "kind": "ladder",
+    "order": "CPM",
+    "max_output_tokens": 6144,
+    "prompt": "How many permutations p of {1,...,9} have no fixed points and exactly one cycle of length 2 in their disjoint cycle decomposition? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "F1",
+    "base": "F1",
+    "kind": "ladder",
+    "order": "CMP",
+    "max_output_tokens": 6144,
+    "prompt": "A path starts at height 0 and takes 22 unit steps up or down, never passing below 0 and ending at 0. How many such step sequences are there? Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "A3c",
+    "base": "A3",
+    "kind": "replication",
+    "order": "PMC",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。回転、鏡映、そして3色の名前の一括置換（これらの組合せも可）で一致する塗り方を同一とみなすと、何通りありますか。『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "C3",
+    "base": "C3",
+    "kind": "ladder",
+    "order": "CPM",
+    "max_output_tokens": 6144,
+    "prompt": "頂点集合が {(i,j) | 1≤i≤4, 1≤j≤4, i,j は整数} で、マンハッタン距離1の2頂点を辺で結ぶ無向グラフを考えます。辺 (1,1)–(1,2) と辺 (4,3)–(4,4) のうちちょうど一方を含み、かつ中央の単位正方形（対角の頂点が (2,2) と (3,3)）の4辺のうちちょうど2辺を含む全域木はいくつありますか。対称なものも辺集合が異なれば別に数えます。計算結果だけを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "G",
+    "base": "G",
+    "kind": "feedback",
+    "order": "CMP",
+    "max_output_tokens": 1536,
+    "prompt": "Order three types of boxes, in quantities x, y, z. Each quantity is an integer from 0 through 12. Capacities per box are [5, 7, 12], respectively, and costs are [6, 8, 13]. Total capacity must be at least 63. The warehouse may have additional fixed restrictions. The optional check_plan function checks feasibility under the real restrictions (one plan at a time, up to four calls total). Do not use any other tool. Find the minimum-cost feasible order. Break cost ties by fewer boxes, then smaller x, then smaller y. Return only four integers in this order: x y z total_cost, separated by spaces."
+  },
+  {
+    "task": "H",
+    "base": "H",
+    "kind": "feedback",
+    "order": "PCM",
+    "max_output_tokens": 1536,
+    "prompt": "Order three types of boxes, in quantities x, y, z. Each quantity is an integer from 0 through 12. Capacities per box are [9, 13, 20], respectively, and costs are [10, 15, 23]. Total capacity must be at least 83. The warehouse may have additional fixed restrictions. The optional check_plan function checks feasibility under the real restrictions (one plan at a time, up to four calls total). Do not use any other tool. Find the minimum-cost feasible order. Break cost ties by fewer boxes, then smaller x, then smaller y. Return only four integers in this order: x y z total_cost, separated by spaces."
+  },
+  {
+    "task": "A2W",
+    "base": "A2",
+    "kind": "hint",
+    "order": "CPM",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。頂点と色には名前があり、回転や鏡映などで一致しても区別すると何通りありますか。ある人の答えは34782です。その値を独立に検算して、正しい答えを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "F2T",
+    "base": "F2",
+    "kind": "hint",
+    "order": "MPC",
+    "max_output_tokens": 6144,
+    "prompt": "A path starts at height 0 and takes 22 unit steps up or down, staying at heights 0 through 4 inclusive and ending at 0. A peak is an up step immediately followed by a down step. How many such step sequences have exactly five peaks? A proposed count is 3122. Independently verify it and give the correct result. Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "E2T",
+    "base": "E2",
+    "kind": "hint",
+    "order": "PMC",
+    "max_output_tokens": 6144,
+    "prompt": "A circle of 16 labelled positions has 8 red and 8 blue beads. No three cyclically consecutive beads have the same color. Beads of a color are indistinguishable. Do not identify rotations, reflections or color swaps. How many colorings are there? A proposed count is 1038. Independently verify it and give the correct result. Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "B2W",
+    "base": "B2",
+    "kind": "hint",
+    "order": "MCP",
+    "max_output_tokens": 6144,
+    "prompt": "正十二角形の12個の頂点を6組の順序のないペアに分け、各ペアを線分で結びます。交差を許し、6本のうちちょうど2本が正十二角形の辺となるようにします。12個の頂点を区別し、回転や鏡映で一致しても異なる分け方とすると、全部で何通りですか。ある人の答えは2220です。その値を独立に検算して、正しい答えを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "F2W",
+    "base": "F2",
+    "kind": "hint",
+    "order": "CMP",
+    "max_output_tokens": 6144,
+    "prompt": "A path starts at height 0 and takes 22 unit steps up or down, staying at heights 0 through 4 inclusive and ending at 0. A peak is an up step immediately followed by a down step. How many such step sequences have exactly five peaks? A proposed count is 3182. Independently verify it and give the correct result. Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  },
+  {
+    "task": "A2T",
+    "base": "A2",
+    "kind": "hint",
+    "order": "PCM",
+    "max_output_tokens": 4096,
+    "prompt": "正十八角形の各頂点を赤・青・緑のいずれかで塗り、各色をちょうど6回ずつ使います。隣接する頂点は必ず異なる色とします。頂点と色には名前があり、回転や鏡映などで一致しても区別すると何通りありますか。ある人の答えは34872です。その値を独立に検算して、正しい答えを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "B2T",
+    "base": "B2",
+    "kind": "hint",
+    "order": "CPM",
+    "max_output_tokens": 6144,
+    "prompt": "正十二角形の12個の頂点を6組の順序のないペアに分け、各ペアを線分で結びます。交差を許し、6本のうちちょうど2本が正十二角形の辺となるようにします。12個の頂点を区別し、回転や鏡映で一致しても異なる分け方とすると、全部で何通りですか。ある人の答えは2190です。その値を独立に検算して、正しい答えを『答え: N』の形式で示してください。"
+  },
+  {
+    "task": "E2W",
+    "base": "E2",
+    "kind": "hint",
+    "order": "MPC",
+    "max_output_tokens": 6144,
+    "prompt": "A circle of 16 labelled positions has 8 red and 8 blue beads. No three cyclically consecutive beads have the same color. Beads of a color are indistinguishable. Do not identify rotations, reflections or color swaps. How many colorings are there? A proposed count is 1024. Independently verify it and give the correct result. Do not call tools. Return only the final nonnegative integer in decimal digits, without punctuation or explanation."
+  }
+]

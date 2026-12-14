@@ -1,0 +1,225 @@
+{
+  "A3_including_first": {
+    "C": {
+      "correct": 3,
+      "mean": 2052.667,
+      "tokens": [
+        1940,
+        2014,
+        2204
+      ]
+    },
+    "M": {
+      "correct": 3,
+      "mean": 1269.667,
+      "tokens": [
+        1419,
+        1348,
+        1042
+      ]
+    },
+    "P": {
+      "correct": 3,
+      "mean": 1941.333,
+      "tokens": [
+        2113,
+        1898,
+        1813
+      ]
+    }
+  },
+  "candidate_checks": {
+    "C": {
+      "correct_with_false_candidate": 4,
+      "correct_with_true_candidate": 4,
+      "more_tokens_with_false_candidate": 2
+    },
+    "M": {
+      "correct_with_false_candidate": 4,
+      "correct_with_true_candidate": 4,
+      "more_tokens_with_false_candidate": 3
+    },
+    "P": {
+      "correct_with_false_candidate": 4,
+      "correct_with_true_candidate": 4,
+      "more_tokens_with_false_candidate": 4
+    }
+  },
+  "complete_ladders": {
+    "contrasts": {
+      "P/C": {
+        "families_with_faster_P_growth": 3,
+        "growth_ratio": 1.509149,
+        "holm_p": 1.0,
+        "six_family_sensitivity_range": [
+          0.437126,
+          1.870799
+        ],
+        "two_sided_p": 1.0
+      },
+      "P/M": {
+        "families_with_faster_P_growth": 0,
+        "growth_ratio": 0.657996,
+        "holm_p": 0.125,
+        "six_family_sensitivity_range": [
+          0.159916,
+          0.684404
+        ],
+        "two_sided_p": 0.0625
+      }
+    },
+    "families": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F"
+    ],
+    "geometric_growth": {
+      "C": 11.440077,
+      "M": 26.238452,
+      "P": 17.264785
+    },
+    "mean_absolute_increase": {
+      "C": 1341.8,
+      "M": 1090.4,
+      "P": 1336.4
+    },
+    "means_by_level": {
+      "C": [
+        122.4,
+        656.6,
+        1464.2
+      ],
+      "M": [
+        31,
+        343.8,
+        1121.4
+      ],
+      "P": [
+        64.4,
+        716.4,
+        1400.8
+      ]
+    },
+    "strictly_increasing_families": {
+      "C": 4,
+      "M": 5,
+      "P": 5
+    },
+    "tasks": 15
+  },
+  "feedback_paths": {
+    "C": {
+      "G_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 377
+      },
+      "G_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 728
+      },
+      "H_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 348
+      },
+      "H_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 488
+      }
+    },
+    "M": {
+      "G_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 196
+      },
+      "G_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 462
+      },
+      "H_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 283
+      },
+      "H_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 374
+      }
+    },
+    "P": {
+      "G_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 367
+      },
+      "G_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 628
+      },
+      "H_L": {
+        "checks": 1,
+        "optimal": true,
+        "rejected": 0,
+        "tokens_including_shared_root": 236
+      },
+      "H_R": {
+        "checks": 3,
+        "optimal": true,
+        "rejected": 2,
+        "tokens_including_shared_root": 411
+      }
+    }
+  },
+  "ledger": {
+    "attempts": 114,
+    "events": {
+      "answer": 95,
+      "check": 18,
+      "missing": 1
+    },
+    "reported_reasoning_tokens": 68034
+  },
+  "matched_ladder_tasks": {
+    "P_vs_C": {
+      "equal": 0,
+      "higher": 4,
+      "lower": 13
+    },
+    "P_vs_M": {
+      "equal": 0,
+      "higher": 17,
+      "lower": 0
+    },
+    "correct": {
+      "C": 17,
+      "M": 17,
+      "P": 17
+    },
+    "reasoning_totals": {
+      "C": 12238,
+      "M": 8137,
+      "P": 11811
+    },
+    "same_other_output_length": 17,
+    "tasks": 17
+  }
+}

@@ -1,0 +1,62 @@
+"""Regression checks for the released observations. Run with python -m unittest."""
+import unittest
+
+from analyze import ROOT, analyze, read_data, sign_test
+
+
+class StudyChecks(unittest.TestCase):
+    def setUp(self):
+        self.tasks, self.keys, self.rows = read_data(ROOT / 'data')
+
+    def run_analysis(self):
+        return analyze(self.tasks, self.keys, self.rows)
+
+    def test_denominators_and_baselines(self):
+        tokens, report = self.run_analysis()
+        self.assertIsNone(tokens['C3']['P'])
+        pairs = report['matched_ladder_tasks']
+        self.assertEqual(pairs['tasks'], 17)
+        self.assertEqual(pairs['correct'], dict(M=17, C=17, P=17))
+        self.assertEqual(pairs['P_vs_M']['higher'], 17)
+        self.assertEqual(pairs['P_vs_C'], dict(lower=13, equal=0, higher=4))
+        self.assertEqual(pairs['reasoning_totals'], dict(M=8137, C=12238, P=11811))
+        self.assertEqual(report['complete_ladders']['families'], list('ABDEF'))
+        self.assertEqual(report['complete_ladders']['tasks'], 15)
+
+    def test_repeats_do_not_enter_the_ladder(self):
+        _, before = self.run_analysis()
+        row = next(r for r in self.rows if r['task'] == 'A3c' and r['arm'] == 'P')
+        row['reasoning_tokens'] = '1'
+        _, after = self.run_analysis()
+        self.assertNotEqual(before['A3_including_first'], after['A3_including_first'])
+        self.assertEqual(before['complete_ladders'], after['complete_ladders'])
+        self.assertEqual(before['matched_ladder_tasks'], after['matched_ladder_tasks'])
+
+    def test_missing_is_not_a_zero(self):
+        next(r for r in self.rows if r['event'] == 'missing')['reasoning_tokens'] = '0'
+        with self.assertRaisesRegex(ValueError, 'empty fields'):
+            self.run_analysis()
+
+    def test_duplicate_observations_fail(self):
+        self.rows.append(self.rows[0])
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            self.run_analysis()
+
+    def test_sign_test_drops_ties(self):
+        self.assertEqual(sign_test([1.0, 1.0]), 1)
+        self.assertEqual(sign_test([2.0] * 5 + [1.0]), 0.0625)
+
+    def test_feedback_shares_one_root_per_arm_and_task(self):
+        _, report = self.run_analysis()
+        self.assertEqual(report['ledger']['reported_reasoning_tokens'], 68034)
+        for arm, paths in report['feedback_paths'].items():
+            self.assertTrue(all(path['optimal'] for path in paths.values()))
+            rows = [r for r in self.rows if r['arm'] == arm and r['task'] in ('G', 'H')]
+            roots = [r for r in rows if r['branch'] == 'root']
+            self.assertEqual(len(roots), 2)
+            self.assertEqual(sum(p['tokens_including_shared_root'] for p in paths.values()),
+                             sum(int(r['reasoning_tokens']) for r in rows + roots))
+
+
+if __name__ == '__main__':
+    unittest.main()

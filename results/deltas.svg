@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="494" viewBox="0 0 1140 494" role="img" aria-labelledby="title desc">
+<title id="title">Persistent minus matched Max</title>
+<desc id="desc">Difference in reported reasoning tokens per problem  /  P − C. 13 negative, 4 positive. C3: no response. Compared with plain Max (M), Persistent used more on 17 of 17 matched problems.</desc>
+<rect width="1140" height="494" rx="18" fill="#F7FAFC"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="34" y="54" font-size="35" font-weight="700" text-anchor="start" fill="#12283B">Persistent minus matched Max</text>
+<text x="35" y="88" font-size="21" font-weight="400" text-anchor="start" fill="#426078">Difference in reported reasoning tokens per problem  /  P − C</text>
+<text x="925" y="57" font-size="24" font-weight="700" text-anchor="end" fill="#006454">13 lower</text>
+<text x="1104" y="57" font-size="24" font-weight="700" text-anchor="end" fill="#9B3A13">4 higher</text>
+<path d="M34 112 H1106 M34 421 H1106" stroke="#C7D6E0" stroke-width="2"/>
+<text x="292" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">A</text>
+<text x="292" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Colorings</text>
+<rect x="223" y="187" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="292" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−182</text>
+<rect x="223" y="262" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="292" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−153</text>
+<rect x="223" y="337" width="138" height="65" rx="8" fill="#FCE3D3"/>
+<text x="292" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#9B3A13">+173</text>
+<text x="440" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">B</text>
+<text x="440" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Pairings</text>
+<rect x="371" y="187" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="440" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−14</text>
+<rect x="371" y="262" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="440" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−77</text>
+<rect x="371" y="337" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="440" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−327</text>
+<text x="588" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">C</text>
+<text x="588" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Grids</text>
+<rect x="519" y="187" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="588" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−25</text>
+<rect x="519" y="262" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="588" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−94</text>
+<rect x="519" y="337" width="138" height="65" rx="8" fill="#E5EBF0"/>
+<text x="588" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#426078">—</text>
+<text x="736" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">D</text>
+<text x="736" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Permutations</text>
+<rect x="667" y="187" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="736" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−87</text>
+<rect x="667" y="262" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="736" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−16</text>
+<rect x="667" y="337" width="138" height="65" rx="8" fill="#FCE3D3"/>
+<text x="736" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#9B3A13">+12</text>
+<text x="884" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">E</text>
+<text x="884" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Necklaces</text>
+<rect x="815" y="187" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="884" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−15</text>
+<rect x="815" y="262" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="884" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−106</text>
+<rect x="815" y="337" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="884" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−134</text>
+<text x="1032" y="143" font-size="18" font-weight="700" text-anchor="middle" fill="#426078">F</text>
+<text x="1032" y="169" font-size="19" font-weight="700" text-anchor="middle" fill="#12283B">Walks</text>
+<rect x="963" y="187" width="138" height="65" rx="8" fill="#FCE3D3"/>
+<text x="1032" y="230" font-size="30" font-weight="700" text-anchor="middle" fill="#9B3A13">+8</text>
+<rect x="963" y="262" width="138" height="65" rx="8" fill="#FCE3D3"/>
+<text x="1032" y="305" font-size="30" font-weight="700" text-anchor="middle" fill="#9B3A13">+651</text>
+<rect x="963" y="337" width="138" height="65" rx="8" fill="#D3F0E7"/>
+<text x="1032" y="380" font-size="30" font-weight="700" text-anchor="middle" fill="#006454">−41</text>
+<text x="34" y="227" font-size="20" font-weight="700" text-anchor="start" fill="#426078">1</text>
+<text x="64" y="227" font-size="20" font-weight="700" text-anchor="start" fill="#12283B">Basic</text>
+<text x="34" y="302" font-size="20" font-weight="700" text-anchor="start" fill="#426078">2</text>
+<text x="64" y="302" font-size="20" font-weight="700" text-anchor="start" fill="#12283B">Intermediate</text>
+<text x="34" y="377" font-size="20" font-weight="700" text-anchor="start" fill="#426078">3</text>
+<text x="64" y="377" font-size="20" font-weight="700" text-anchor="start" fill="#12283B">High constraint</text>
+<text x="34" y="465" font-size="21" font-weight="700" text-anchor="start" fill="#12283B">Compared with plain Max (M), Persistent used more on 17 of 17 matched problems.</text>
+<text x="1106" y="465" font-size="19" font-weight="400" text-anchor="end" fill="#426078">C3: no response</text>
+</g>
+</svg>
