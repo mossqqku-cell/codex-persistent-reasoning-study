@@ -1,0 +1,13 @@
+arm,task,branch,checks,rejected,revised_and_rechecked,checks_after_acceptance,shared_root_tokens,path_tokens,optimal
+M,G,L,1,0,0,0,112,196,True
+M,G,R,3,2,2,0,112,462,True
+M,H,L,1,0,0,0,145,283,True
+M,H,R,3,2,2,0,145,374,True
+C,G,L,1,0,0,0,176,377,True
+C,G,R,3,2,2,0,176,728,True
+C,H,L,1,0,0,0,144,348,True
+C,H,R,3,2,2,0,144,488,True
+P,G,L,1,0,0,0,212,367,True
+P,G,R,3,2,2,0,212,628,True
+P,H,L,1,0,0,0,123,236,True
+P,H,R,3,2,2,0,123,411,True

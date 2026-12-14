@@ -9,7 +9,7 @@ from math import comb, prod
 from pathlib import Path
 from statistics import mean
 
-from check_answers import box_cost, optimum
+from check_answers import check_plan, optimum
 from chart import draw
 
 ROOT = Path(__file__).resolve().parent
@@ -79,7 +79,9 @@ def validate(tasks, keys, rows):
                         (event == 'answer' and len(value) == 4), f'Invalid feedback row: {k}')
             else:
                 require(event == 'answer' and len(value) == 1, f'Invalid numeric row: {k}')
-        index[k] = dict(event=event, value=value, tokens=tokens, other=other)
+        require(bool(r['incoming_feedback']) == (i > 0), f'Misplaced feedback: {k}')
+        index[k] = dict(event=event, value=value, tokens=tokens, other=other,
+                        reply=r['incoming_feedback'])
 
     roots = {(q, a): r for (q, a, b, _), r in index.items() if b == 'root'}
     require(set(roots) == set(product(plan, ARMS)), 'Missing root; use an explicit missing row')
@@ -136,9 +138,24 @@ def feedback(index, arm):
         checks = [steps[i] for i in range(len(steps) - 1)]
         require(last['event'] == 'answer' and all(r['event'] == 'check' for r in checks),
                 f'Invalid event order: {task}, {arm}, {b}')
+        # A tool reply belongs to the preceding proposal. A final answer alone
+        # is not a recheck, and repeating the same proposal is not a revision.
+        rejected = revised = after_pass = 0
+        for i, proposal in enumerate(checks):
+            nxt = steps[i + 1]
+            verdict = check_plan(task, b, proposal['value'])
+            require(verdict == nxt['reply'], f'Feedback mismatch: {task}, {arm}, {b}, {i}')
+            if verdict == 'accepted':
+                after_pass += nxt['event'] == 'check'
+            else:
+                rejected += 1
+                revised += nxt['event'] == 'check' and nxt['value'] != proposal['value']
         out[task + '_' + b] = {
             'checks': len(checks),
-            'rejected': sum(box_cost(task, b, r['value']) is None for r in checks),
+            'rejected': rejected,
+            'revised_and_rechecked': revised,
+            'checks_after_acceptance': after_pass,
+            'shared_root_tokens': steps[0]['tokens'],
             'optimal': last['value'] == optimum(task, b),
             'tokens_including_shared_root': sum(r['tokens'] for r in steps.values()),
         }
@@ -179,13 +196,22 @@ def analyze(tasks, keys, rows):
         repeats[a] = dict(tokens=reps, mean=round(mean(reps), 3),
                           correct=sum(correct[q, a] for q in REPEATS))
         hints[a] = {
+            'mean_true_tokens': mean(tokens[q + 'T'][a] for q in HINTS),
+            'mean_false_tokens': mean(tokens[q + 'W'][a] for q in HINTS),
             'correct_with_true_candidate': sum(correct[q + 'T', a] for q in HINTS),
             'correct_with_false_candidate': sum(correct[q + 'W', a] for q in HINTS),
             'more_tokens_with_false_candidate': sum(tokens[q + 'W'][a] > tokens[q + 'T'][a]
                                                     for q in HINTS),
         }
         tools[a] = feedback(index, a)
+    by_branch = {}
+    for a in ARMS:
+        by_branch[a] = {}
+        for b in 'LR':
+            paths = [tools[a][q + '_' + b] for q in 'GH']
+            by_branch[a][b] = {key: sum(p[key] for p in paths) for key in paths[0]}
     summary = {
+        'feedback_totals_by_branch': by_branch,
         'ledger': {'attempts': len(index), 'events': dict(Counter(r['event'] for r in index.values())),
                    'reported_reasoning_tokens': sum(r['tokens'] for r in index.values()
                                                     if r['tokens'] is not None)},
@@ -205,13 +231,37 @@ def paired_csv(tokens):
     return stream.getvalue()
 
 
+def recheck_csv(report):
+    stream = StringIO()
+    writer = csv.writer(stream, lineterminator='\n')
+    writer.writerow(('arm', 'task', 'branch', 'checks', 'rejected', 'revised_and_rechecked',
+                     'checks_after_acceptance', 'shared_root_tokens', 'path_tokens', 'optimal'))
+    for a, task, b in product(ARMS, 'GH', 'LR'):
+        p = report['feedback_paths'][a][task + '_' + b]
+        writer.writerow((a, task, b, p['checks'], p['rejected'], p['revised_and_rechecked'],
+                         p['checks_after_acceptance'], p['shared_root_tokens'],
+                         p['tokens_including_shared_root'], p['optimal']))
+    return stream.getvalue()
+
+
+def candidate_csv(tokens):
+    stream = StringIO()
+    writer = csv.writer(stream, lineterminator='\n')
+    writer.writerow(('arm', 'task', 'true_candidate_tokens', 'wrong_candidate_tokens', 'wrong_minus_true'))
+    for a, q in product(ARMS, HINTS):
+        true, wrong = tokens[q + 'T'][a], tokens[q + 'W'][a]
+        writer.writerow((a, q, true, wrong, wrong - true))
+    return stream.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='regenerate files under results/')
     args = parser.parse_args()
     tokens, report = analyze(*read_data(ROOT / 'data'))
     files = {'summary.json': json.dumps(report, indent=2, sort_keys=True) + '\n',
-             'paired.csv': paired_csv(tokens),
+             'paired.csv': paired_csv(tokens), 'rechecks.csv': recheck_csv(report),
+             'candidates.csv': candidate_csv(tokens),
              'deltas.svg': draw(tokens), 'deltas.zh-CN.svg': draw(tokens, zh=True)}
     if args.write:
         (ROOT / 'results').mkdir(exist_ok=True)
@@ -222,7 +272,8 @@ def main():
         elif not path.is_file() or path.read_text('utf-8') != content:
             raise SystemExit(f'Difference in {name}. Inspect data and code before regenerating.')
     print('OK:', 'generated' if args.write else 'reproduced', ', '.join(files))
-    for section in ('ledger', 'matched_ladder_tasks', 'complete_ladders'):
+    for section in ('ledger', 'matched_ladder_tasks', 'complete_ladders',
+                    'candidate_checks', 'feedback_totals_by_branch'):
         print(section, json.dumps(report[section], indent=2))
 
 

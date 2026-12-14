@@ -1,6 +1,6 @@
 # Does Codex Persistent always use more reasoning tokens?
 
-[简体中文](README.zh-CN.md) · [Per-problem counts](results/paired.csv) · [Methods](docs/methods.md) · [All observations](data/observations.csv)
+[简体中文](README.zh-CN.md) · [Per-problem counts](results/paired.csv) · [Rechecks](results/rechecks.csv) · [Methods](docs/methods.md) · [All observations](data/observations.csv)
 
 **It depends on which Max you compare it with.** On the same 17 math problems, our Persistent-style requests used more reasoning tokens than plain Max **17 times out of 17**. When Max received the same persistent instructions, time budget and tools, Persistent used **fewer tokens on 13 problems and more on 4**.
 
@@ -15,6 +15,24 @@ We collected these results through a **third-party API provider** on December 13
 ![Persistent minus matched Max, in reasoning tokens. Positive differences: A3 +173, D3 +12, F1 +8 and F2 +651. Thirteen negative differences. C3 is missing.](results/deltas.svg)
 
 **Fewer tokens on 13 problems does not mean a large overall saving.** P used just 427 fewer reasoning tokens than C in total (3.5%). On the intermediate walk problem alone, P used 651 more. These counts are not prices, elapsed time or total output tokens.
+
+## What happened when a check failed?
+
+**After all four rejections, Persistent revised its proposal and called the checker again without being asked to retry.** Once a proposal passed, it returned a final answer instead of requesting another check. The evidence here is the sequence of actions, not just the token count.
+
+We gave the model two box-order problems and an optional checker. For each problem we took the **same first proposal** down two paths. In one it passed immediately; in the other the checker exposed one extra constraint at a time. The checker never supplied the solution. Each path allowed up to four checks.
+
+| Across both problems | Checks: immediate pass → extra constraints | Revised and rechecked after rejection | Reasoning tokens by path |
+|:--|:--:|:--:|--:|
+| Plain Max | 2 → 6 | 4/4 | 479 → 836 |
+| Matched Max | 2 → 6 | 4/4 | 725 → 1,216 |
+| **Persistent** | **2 → 6** | **4/4** | **603 → 1,039** |
+
+For example, on G, Persistent proposed `(3, 0, 4)`. Told only that `z ≤ 2`, it tried `(1, 5, 2)`. Told that `y ≤ 1`, it tried `(8, 0, 2)`, passed and returned the minimum cost of **74**. Both Max controls did the same. This shows a response to external feedback, **not** an ability unique to Persistent or proof that it can spot an error without feedback. The increase includes extra calls; the four rejections came from just two problems.
+
+In a [separate candidate-answer probe](results/candidates.csv), only the proposed number changed. Persistent corrected all four wrong numbers and used more reasoning tokens on the wrong version in all four pairs (mean **811.5 → 1,003**). Here verification was explicitly requested; the token counts alone do not tell us how many internal checks occurred.
+
+[Check-by-check evidence](docs/methods.md#following-a-rejection) · [All 12 paths](results/rechecks.csv)
 
 ## What changed as the problems got harder?
 
@@ -39,7 +57,7 @@ python analyze.py
 python check_answers.py
 ```
 
-The first command rebuilds the tables and charts in memory and checks them against the published files. The second recomputes the 18 numeric answers and four box-order optima. Neither command sends requests, needs a key or installs anything. For six regression tests, run `python -m unittest`. Use `python analyze.py --write` only to update the generated files in `results/`.
+The first command rebuilds the tables and charts in memory and checks them against the published files. The second recomputes the 18 numeric answers and four box-order optima. Neither command sends requests, needs a key or installs anything. For nine regression tests, run `python -m unittest`. Use `python analyze.py --write` only to update the generated files in `results/`.
 
 - [Original math and optimization prompts](data/tasks.json) and [answer key](data/answers.json)
 - [Sanitized observations](data/observations.csv): 114 attempts, including follow-ups, repeated prompts and one missing response. **Not 114 independent problems.**

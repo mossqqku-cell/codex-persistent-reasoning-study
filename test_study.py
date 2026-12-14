@@ -46,6 +46,33 @@ class StudyChecks(unittest.TestCase):
         self.assertEqual(sign_test([1.0, 1.0]), 1)
         self.assertEqual(sign_test([2.0] * 5 + [1.0]), 0.0625)
 
+    def test_recheck_requires_an_observed_revised_tool_call(self):
+        _, report = self.run_analysis()
+        data = report['feedback_totals_by_branch']
+        for branches in data.values():
+            left, right = branches['L'], branches['R']
+            self.assertEqual((left['checks'], right['checks']), (2, 6))
+            self.assertEqual((right['rejected'], right['revised_and_rechecked']), (4, 4))
+            self.assertEqual(left['checks_after_acceptance'] + right['checks_after_acceptance'], 0)
+        self.assertEqual([data['P'][b]['tokens_including_shared_root'] for b in 'LR'], [603, 1039])
+        # Returning the same invalid proposal must not count as a revision.
+        rows = [r for r in self.rows if r['arm'] == 'P' and r['task'] == 'G' and r['branch'] == 'R']
+        rows[0]['value'] = '3 0 4'
+        rows[1]['incoming_feedback'] = 'z <= 2'
+        _, edited = self.run_analysis()
+        self.assertEqual(edited['feedback_paths']['P']['G_R']['revised_and_rechecked'], 1)
+
+    def test_misaligned_feedback_fails(self):
+        next(r for r in self.rows if r['incoming_feedback'] == 'y <= 1')['incoming_feedback'] = 'accepted'
+        with self.assertRaisesRegex(ValueError, 'Feedback mismatch'):
+            self.run_analysis()
+
+    def test_external_candidate_check_is_a_separate_measure(self):
+        _, report = self.run_analysis()
+        hints = report['candidate_checks']
+        self.assertEqual([hints[a]['more_tokens_with_false_candidate'] for a in 'MCP'], [3, 2, 4])
+        self.assertEqual((hints['P']['mean_true_tokens'], hints['P']['mean_false_tokens']), (811.5, 1003))
+
     def test_feedback_shares_one_root_per_arm_and_task(self):
         _, report = self.run_analysis()
         self.assertEqual(report['ledger']['reported_reasoning_tokens'], 68034)

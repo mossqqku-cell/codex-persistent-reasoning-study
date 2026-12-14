@@ -61,12 +61,44 @@ The unit here is a family, not a request. With five non-tied families even perfe
 2. **True and false candidates.** A2, B2, E2 and F2 each received two variants differing only in the proposed number. Every arm corrected all four wrong candidates and kept all four right ones. Wrong candidates drew more reasoning tokens than right ones in 3/4 pairs for M, 2/4 for C and 4/4 for P. Checking an external suggestion is not the same as catching one's own error.
 3. **Tool feedback.** For two box-order problems (G, H), the first proposal was shared between two branches within each arm. L used the stated rules. R added `z ≤ 2`, then `y ≤ 1` for G, and `y ≥ 3`, then `z ≥ 2` for H. The optional checker reported acceptance or one violation, never the optimum, with up to four checks per branch. Each arm found both optima in both branches. All arms revised after rejection. This does not distinguish P. Per-path counts include the common first call; the ledger counts it only once.
 
+## Following a rejection
+
+When the model called `check_plan`, the experiment returned only the tool result and let the model decide what to do next. There was no appended request to try again and no forced tool call. The tool was described as optional, and the prompt did warn that extra constraints might exist. We count a **revised recheck** only when the next response is another tool call with a different quantity triple. A final answer or an identical resubmission would not count. The observations did not require inferring private reasoning.
+
+Here is the entire G trajectory for P. The token column counts **only the next response**, not the cumulative cost. The common first proposal `(3, 0, 4)` used 212 reasoning tokens before either branch began.
+
+| Path | Feedback on the preceding proposal | Next action | Reasoning tokens |
+|:--|:--|:--|--:|
+| L · 1 | Accepted | Return `(3, 0, 4)`, cost 70 | 155 |
+| R · 1 | Failed: `z ≤ 2` required | Check `(1, 5, 2)` | 191 |
+| R · 2 | Failed: `y ≤ 1` required | Check `(8, 0, 2)` | 108 |
+| R · 3 | Accepted | Return `(8, 0, 2)`, cost 74 | 117 |
+
+On H, the sequence in R was `(7, 0, 1)` → `y ≥ 3` required → `(2, 5, 0)` → `z ≥ 2` required → `(1, 3, 2)` → accepted, cost 101. In L the first proposal passed and cost 93. Exhaustive search over 2,197 quantity triples per scenario confirmed all four optima. Passing the checker by itself only establishes feasibility.
+
+**How to count the extra work.** P used 367 versus 628 tokens on G and 236 versus 411 on H. Together this is 603 versus 1,039, an increase of 436 (72.3%) for the two more constrained paths. The shared first responses total 335 tokens, so the observed, deduplicated P total for these tasks is `603 + 1,039 − 335 = 1,307`, not 1,642. With the shared first responses removed, follow-up usage was 268 versus 704. These totals include more calls and new constraints, not just a change in effort within a call.
+
+The model requested another check after all four rejections but after none of the four acceptances. **Both controls did the same.** This is evidence of voluntary, feedback-driven revision on these tasks. Four decisions within two tasks are not four independent replications. The design cannot separate the effect of rejection from the new information conveyed by the constraint.
+
+### Checking a proposed number is a different experiment
+
+| P · task | Correct proposal | Wrong proposal | Extra reasoning tokens |
+|:--|--:|--:|--:|
+| A2 | 555 | 619 | +64 |
+| B2 | 594 | 835 | +241 |
+| E2 | 247 | 262 | +15 |
+| F2 | 1,850 | 2,296 | +446 |
+
+Only the candidate number changed within each pair. Each prompt explicitly requested independent verification. P spent more on all four wrong candidates, but no internal check count is observable. One trial per variant is not enough to establish a stable tendency. See the [three-arm comparison](../results/candidates.csv).
+
 ## Data dictionary and scope
 
 | File | Contents |
 |:--|:--|
 | [tasks.json](../data/tasks.json) | 30 blocks. `task` identifies the variant; `base` refers to its underlying problem. `order` is the within-block arm order. `max_output_tokens` is the requested cap. `A3b` and `A3c` are repeats; `T`/`W` indicate a true/wrong candidate. |
-| [observations.csv](../data/observations.csv) | One row per attempt, sorted by task rather than time. Unique key: `task, arm, branch, step`. `root` is step 0. `L` and `R` are continuations. `value` is an integer answer, three proposed quantities (`check`) or four final integers (`answer`). Missing fields are blank. `other_output_tokens` is output minus reasoning. |
+| [observations.csv](../data/observations.csv) | One row per attempt, sorted by task rather than time. Unique key: `task, arm, branch, step`. `root` is step 0. `L` and `R` are continuations. `value` is an integer answer, three proposed quantities (`check`) or four final integers (`answer`). Missing fields are blank. `other_output_tokens` is output minus reasoning. `incoming_feedback` is a normalized record of the reply to the **previous** proposal: `accepted`, the violated rule, or blank when there was no prior check. |
+| [rechecks.csv](../results/rechecks.csv) | One row per task, arm and branch. The analyzer matches each recorded tool verdict against the preceding proposal, then counts actual changes and follow-up calls. `path_tokens` includes `shared_root_tokens`. |
+| [candidates.csv](../results/candidates.csv) | Paired reasoning counts and the difference (wrong minus true) for 12 task/arm combinations. |
 | [paired.csv](../results/paired.csv) | All 18 main problems with the two signed differences. Empty cells are unknown. |
 | [summary.json](../results/summary.json) | Results computed by [analyze.py](../analyze.py). The 114 attempts consist of 54 main attempts, 6 repeat attempts, 24 candidate checks and 30 feedback calls. There were 113 responses, reporting 68,034 reasoning tokens in all. |
 

@@ -32,16 +32,22 @@
     "C": {
       "correct_with_false_candidate": 4,
       "correct_with_true_candidate": 4,
+      "mean_false_tokens": 860.25,
+      "mean_true_tokens": 991.5,
       "more_tokens_with_false_candidate": 2
     },
     "M": {
       "correct_with_false_candidate": 4,
       "correct_with_true_candidate": 4,
+      "mean_false_tokens": 544.5,
+      "mean_true_tokens": 465.25,
       "more_tokens_with_false_candidate": 3
     },
     "P": {
       "correct_with_false_candidate": 4,
       "correct_with_true_candidate": 4,
+      "mean_false_tokens": 1003,
+      "mean_true_tokens": 811.5,
       "more_tokens_with_false_candidate": 4
     }
   },
@@ -113,79 +119,177 @@
     "C": {
       "G_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 176,
         "tokens_including_shared_root": 377
       },
       "G_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 176,
         "tokens_including_shared_root": 728
       },
       "H_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 144,
         "tokens_including_shared_root": 348
       },
       "H_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 144,
         "tokens_including_shared_root": 488
       }
     },
     "M": {
       "G_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 112,
         "tokens_including_shared_root": 196
       },
       "G_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 112,
         "tokens_including_shared_root": 462
       },
       "H_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 145,
         "tokens_including_shared_root": 283
       },
       "H_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 145,
         "tokens_including_shared_root": 374
       }
     },
     "P": {
       "G_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 212,
         "tokens_including_shared_root": 367
       },
       "G_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 212,
         "tokens_including_shared_root": 628
       },
       "H_L": {
         "checks": 1,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 123,
         "tokens_including_shared_root": 236
       },
       "H_R": {
         "checks": 3,
+        "checks_after_acceptance": 0,
         "optimal": true,
         "rejected": 2,
+        "revised_and_rechecked": 2,
+        "shared_root_tokens": 123,
         "tokens_including_shared_root": 411
+      }
+    }
+  },
+  "feedback_totals_by_branch": {
+    "C": {
+      "L": {
+        "checks": 2,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 320,
+        "tokens_including_shared_root": 725
+      },
+      "R": {
+        "checks": 6,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 4,
+        "revised_and_rechecked": 4,
+        "shared_root_tokens": 320,
+        "tokens_including_shared_root": 1216
+      }
+    },
+    "M": {
+      "L": {
+        "checks": 2,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 257,
+        "tokens_including_shared_root": 479
+      },
+      "R": {
+        "checks": 6,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 4,
+        "revised_and_rechecked": 4,
+        "shared_root_tokens": 257,
+        "tokens_including_shared_root": 836
+      }
+    },
+    "P": {
+      "L": {
+        "checks": 2,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 0,
+        "revised_and_rechecked": 0,
+        "shared_root_tokens": 335,
+        "tokens_including_shared_root": 603
+      },
+      "R": {
+        "checks": 6,
+        "checks_after_acceptance": 0,
+        "optimal": 2,
+        "rejected": 4,
+        "revised_and_rechecked": 4,
+        "shared_root_tokens": 335,
+        "tokens_including_shared_root": 1039
       }
     }
   },

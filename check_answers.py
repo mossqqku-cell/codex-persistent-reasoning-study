@@ -143,20 +143,31 @@ def paths():
 
 # Additional rules in branch R are checked in the order shown here.
 BOXES = {
-    'G': ((5, 7, 12), (6, 8, 13), 63, (lambda x, y, z: z <= 2, lambda x, y, z: y <= 1)),
-    'H': ((9, 13, 20), (10, 15, 23), 83, (lambda x, y, z: y >= 3, lambda x, y, z: z >= 2)),
+    'G': ((5, 7, 12), (6, 8, 13), 63,
+          (('z <= 2', lambda x, y, z: z <= 2), ('y <= 1', lambda x, y, z: y <= 1))),
+    'H': ((9, 13, 20), (10, 15, 23), 83,
+          (('y >= 3', lambda x, y, z: y >= 3), ('z >= 2', lambda x, y, z: z >= 2))),
 }
 
 
-def box_cost(task, branch, xyz):
-    units, prices, need, extra = BOXES[task]
+def check_plan(task, branch, xyz):
+    """Reproduce the first failing rule, without giving a suggested repair."""
+    units, _, need, extra = BOXES[task]
     if len(xyz) != 3 or not all(0 <= x <= 12 for x in xyz):
-        return None
+        return 'quantity outside range'
     if sum(a * b for a, b in zip(xyz, units)) < need:
+        return 'insufficient capacity'
+    if branch == 'R':
+        for rule, test in extra:
+            if not test(*xyz):
+                return rule
+    return 'accepted'
+
+
+def box_cost(task, branch, xyz):
+    if check_plan(task, branch, xyz) != 'accepted':
         return None
-    if branch == 'R' and not all(test(*xyz) for test in extra):
-        return None
-    return sum(a * b for a, b in zip(xyz, prices))
+    return sum(a * b for a, b in zip(xyz, BOXES[task][1]))
 
 
 def optimum(task, branch):
