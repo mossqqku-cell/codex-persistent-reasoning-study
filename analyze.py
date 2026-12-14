@@ -162,6 +162,24 @@ def feedback(index, arm):
     return out
 
 
+def candidate_effects(tokens, arm):
+    """Give each question one vote in log space. Pooled totals are a separate measure."""
+    true = [tokens[q + 'T'][arm] for q in HINTS]
+    wrong = [tokens[q + 'W'][arm] for q in HINTS]
+    ratios = [(w + 1) / (t + 1) for t, w in zip(true, wrong)]
+    return {
+        'pairs': len(ratios),
+        'more_tokens_with_false_candidate': sum(r > 1 for r in ratios),
+        'mean_true_tokens': mean(true),
+        'mean_false_tokens': mean(wrong),
+        'total_true_tokens': sum(true),
+        'total_false_tokens': sum(wrong),
+        'equal_weight_change_pct': round(100 * (geometric(ratios) - 1), 6),
+        'pooled_change_pct': round(100 * (sum(wrong) / sum(true) - 1), 6) if sum(true) else None,
+        'two_sided_sign_p': sign_test(ratios),
+    }
+
+
 def analyze(tasks, keys, rows):
     plan, index, roots = validate(tasks, keys, rows)
     tokens = {q: {a: roots[q, a]['tokens'] for a in ARMS} for q in plan}
@@ -196,12 +214,9 @@ def analyze(tasks, keys, rows):
         repeats[a] = dict(tokens=reps, mean=round(mean(reps), 3),
                           correct=sum(correct[q, a] for q in REPEATS))
         hints[a] = {
-            'mean_true_tokens': mean(tokens[q + 'T'][a] for q in HINTS),
-            'mean_false_tokens': mean(tokens[q + 'W'][a] for q in HINTS),
+            **candidate_effects(tokens, a),
             'correct_with_true_candidate': sum(correct[q + 'T', a] for q in HINTS),
             'correct_with_false_candidate': sum(correct[q + 'W', a] for q in HINTS),
-            'more_tokens_with_false_candidate': sum(tokens[q + 'W'][a] > tokens[q + 'T'][a]
-                                                    for q in HINTS),
         }
         tools[a] = feedback(index, a)
     by_branch = {}
@@ -254,6 +269,18 @@ def candidate_csv(tokens):
     return stream.getvalue()
 
 
+def candidate_summary_csv(report):
+    stream = StringIO()
+    writer = csv.writer(stream, lineterminator='\n')
+    fields = ('more_tokens_with_false_candidate', 'pairs', 'equal_weight_change_pct',
+              'total_true_tokens', 'total_false_tokens', 'pooled_change_pct', 'two_sided_sign_p')
+    writer.writerow(('arm', *fields))
+    for a in ARMS:
+        row = report['candidate_checks'][a]
+        writer.writerow((a, *(row[k] for k in fields)))
+    return stream.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='regenerate files under results/')
@@ -262,6 +289,7 @@ def main():
     files = {'summary.json': json.dumps(report, indent=2, sort_keys=True) + '\n',
              'paired.csv': paired_csv(tokens), 'rechecks.csv': recheck_csv(report),
              'candidates.csv': candidate_csv(tokens),
+             'candidate_summary.csv': candidate_summary_csv(report),
              'deltas.svg': draw(tokens), 'deltas.zh-CN.svg': draw(tokens, zh=True)}
     if args.write:
         (ROOT / 'results').mkdir(exist_ok=True)

@@ -1,0 +1,4 @@
+arm,more_tokens_with_false_candidate,pairs,equal_weight_change_pct,total_true_tokens,total_false_tokens,pooled_change_pct,two_sided_sign_p
+M,3,4,29.248296,1861,2178,17.033853,0.625
+C,2,4,-1.967972,3966,3441,-13.237519,1.0
+P,4,4,19.83018,3246,4012,23.598275,0.125

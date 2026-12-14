@@ -80,16 +80,34 @@ On H, the sequence in R was `(7, 0, 1)` → `y ≥ 3` required → `(2, 5, 0)` �
 
 The model requested another check after all four rejections but after none of the four acceptances. **Both controls did the same.** This is evidence of voluntary, feedback-driven revision on these tasks. Four decisions within two tasks are not four independent replications. The design cannot separate the effect of rejection from the new information conveyed by the constraint.
 
-### Checking a proposed number is a different experiment
+## Equal-weight calculation
 
-| P · task | Correct proposal | Wrong proposal | Extra reasoning tokens |
+No checker was used here. The two versions of each problem differed only in the proposed number and both requested independent verification. Each cell reads **true candidate → wrong candidate** in reasoning tokens, not the chronological order of execution.
+
+| Problem | Plain Max (M) | Matched Max (C) | Persistent (P) |
 |:--|--:|--:|--:|
-| A2 | 555 | 619 | +64 |
-| B2 | 594 | 835 | +241 |
-| E2 | 247 | 262 | +15 |
-| F2 | 1,850 | 2,296 | +446 |
+| A2 · Polygon colors | 411 → 269 | 751 → 924 | 555 → 619 |
+| B2 · Pairings | 175 → 479 | 915 → 714 | 594 → 835 |
+| E2 · Necklaces | 129 → 186 | 269 → 366 | 247 → 262 |
+| F2 · Walks | 1,146 → 1,244 | 2,031 → 1,437 | 1,850 → 2,296 |
 
-Only the candidate number changed within each pair. Each prompt explicitly requested independent verification. P spent more on all four wrong candidates, but no internal check count is observable. One trial per variant is not enough to establish a stable tendency. See the [three-arm comparison](../results/candidates.csv).
+Let `Tᵢ` and `Wᵢ` denote the reasoning counts for the true and wrong candidates on problem i.
+
+1. **Frequency:** count the problems with `Wᵢ > Tᵢ`. P used 64, 241, 15 and 446 extra tokens, respectively.
+2. **Equal-weight change:** compute `rᵢ = (Wᵢ + 1) / (Tᵢ + 1)` for each problem. The percentage is `100 × ((r₁ × r₂ × r₃ × r₄)^(1/4) − 1)`. This is equivalent to averaging paired log differences and converting back to a ratio. The planned +1 offset allows zero counts. This is not the arithmetic mean of four percentages.
+3. **Pooled change:** add counts within each condition first, then compute `100 × (ΣWᵢ / ΣTᵢ − 1)` without an offset. Tasks with higher baseline counts contribute more to the pooled result.
+
+| Arm | Higher | Equal-weight change | Totals: true → wrong | Pooled change | Two-sided sign p |
+|:--|--:|--:|--:|--:|--:|
+| M | 3/4 | +29.2% | 1,861 → 2,178 | +17.0% | 0.625 |
+| C | 2/4 | −2.0% | 3,966 → 3,441 | −13.2% | 1.000 |
+| P | 4/4 | +19.8% | 3,246 → 4,012 | +23.6% | 0.125 |
+
+For example, the equal-weight P ratio is `((620/556) × (836/595) × (263/248) × (2297/1851))^(1/4) ≈ 1.1983`. M rose on only three problems but jumped from 175 to 479 on B2, helping put its equal-weight increase above P. **The most consistent direction is not the largest average change.**
+
+Each variant was run once. Even four changes in the same direction give a minimum two-sided sign p of 0.125. These descriptive, unadjusted tests are within each arm; they do not test superiority between arms. Every arm scored 8/8. We cannot observe internal check counts or conclude that the model detected its own previous mistake.
+
+[Paired observations](../results/candidates.csv) · [Three-arm summary](../results/candidate_summary.csv) · [Analysis](../analyze.py)
 
 ## Data dictionary and scope
 
@@ -99,6 +117,7 @@ Only the candidate number changed within each pair. Each prompt explicitly reque
 | [observations.csv](../data/observations.csv) | One row per attempt, sorted by task rather than time. Unique key: `task, arm, branch, step`. `root` is step 0. `L` and `R` are continuations. `value` is an integer answer, three proposed quantities (`check`) or four final integers (`answer`). Missing fields are blank. `other_output_tokens` is output minus reasoning. `incoming_feedback` is a normalized record of the reply to the **previous** proposal: `accepted`, the violated rule, or blank when there was no prior check. |
 | [rechecks.csv](../results/rechecks.csv) | One row per task, arm and branch. The analyzer matches each recorded tool verdict against the preceding proposal, then counts actual changes and follow-up calls. `path_tokens` includes `shared_root_tokens`. |
 | [candidates.csv](../results/candidates.csv) | Paired reasoning counts and the difference (wrong minus true) for 12 task/arm combinations. |
+| [candidate_summary.csv](../results/candidate_summary.csv) | Frequency, equal-weight change and pooled change in each arm. The `_pct` fields are percentages. |
 | [paired.csv](../results/paired.csv) | All 18 main problems with the two signed differences. Empty cells are unknown. |
 | [summary.json](../results/summary.json) | Results computed by [analyze.py](../analyze.py). The 114 attempts consist of 54 main attempts, 6 repeat attempts, 24 candidate checks and 30 feedback calls. There were 113 responses, reporting 68,034 reasoning tokens in all. |
 

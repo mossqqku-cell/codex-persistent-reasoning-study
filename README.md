@@ -1,6 +1,6 @@
 # Does Codex Persistent always use more reasoning tokens?
 
-[简体中文](README.zh-CN.md) · [Per-problem counts](results/paired.csv) · [Rechecks](results/rechecks.csv) · [Methods](docs/methods.md) · [All observations](data/observations.csv)
+[简体中文](README.zh-CN.md) · [Per-problem counts](results/paired.csv) · [Candidate comparison](results/candidate_summary.csv) · [Rechecks](results/rechecks.csv) · [Methods](docs/methods.md) · [All observations](data/observations.csv)
 
 **It depends on which Max you compare it with.** On the same 17 math problems, our Persistent-style requests used more reasoning tokens than plain Max **17 times out of 17**. When Max received the same persistent instructions, time budget and tools, Persistent used **fewer tokens on 13 problems and more on 4**.
 
@@ -16,6 +16,22 @@ We collected these results through a **third-party API provider** on December 13
 
 **Fewer tokens on 13 problems does not mean a large overall saving.** P used just 427 fewer reasoning tokens than C in total (3.5%). On the intermediate walk problem alone, P used 651 more. These counts are not prices, elapsed time or total output tokens.
 
+## Correct vs wrong candidate answers
+
+**Only Persistent used more reasoning tokens on the wrong candidate in all four pairs. Plain Max had the largest equal-weight increase.** Each problem came with either a correct or an incorrect proposed answer. Only the proposed number changed. Both versions explicitly asked for independent verification.
+
+| Configuration | More tokens when wrong | Equal-weight change |
+|:--|--:|--:|
+| Plain Max (M) | 3/4 | +29.2% |
+| Matched Max (C) | 2/4 | −2.0% |
+| **Persistent (P)** | **4/4** | **+19.8%** |
+
+Matched Max used the same persistent setup as P. The **+19.8%** gives each question equal weight using a geometric mean. Adding up the tokens before comparing gives a different number for P: 3,246 → 4,012, or **+23.6%**.
+
+All three arms corrected all four wrong candidates and kept all four correct ones. The fraction measures **how often reasoning usage increased**, not accuracy. Each variant was tested once. We cannot infer the number of internal checks or a reliable advantage from four pairs.
+
+[Per-problem data](results/candidates.csv) · [Three-arm summary](results/candidate_summary.csv) · [Formula and uncertainty](docs/methods.md#equal-weight-calculation)
+
 ## What happened when a check failed?
 
 **After all four rejections, Persistent revised its proposal and called the checker again without being asked to retry.** Once a proposal passed, it returned a final answer instead of requesting another check. The evidence here is the sequence of actions, not just the token count.
@@ -29,8 +45,6 @@ We gave the model two box-order problems and an optional checker. For each probl
 | **Persistent** | **2 → 6** | **4/4** | **603 → 1,039** |
 
 For example, on G, Persistent proposed `(3, 0, 4)`. Told only that `z ≤ 2`, it tried `(1, 5, 2)`. Told that `y ≤ 1`, it tried `(8, 0, 2)`, passed and returned the minimum cost of **74**. Both Max controls did the same. This shows a response to external feedback, **not** an ability unique to Persistent or proof that it can spot an error without feedback. The increase includes extra calls; the four rejections came from just two problems.
-
-In a [separate candidate-answer probe](results/candidates.csv), only the proposed number changed. Persistent corrected all four wrong numbers and used more reasoning tokens on the wrong version in all four pairs (mean **811.5 → 1,003**). Here verification was explicitly requested; the token counts alone do not tell us how many internal checks occurred.
 
 [Check-by-check evidence](docs/methods.md#following-a-rejection) · [All 12 paths](results/rechecks.csv)
 
@@ -57,7 +71,7 @@ python analyze.py
 python check_answers.py
 ```
 
-The first command rebuilds the tables and charts in memory and checks them against the published files. The second recomputes the 18 numeric answers and four box-order optima. Neither command sends requests, needs a key or installs anything. For nine regression tests, run `python -m unittest`. Use `python analyze.py --write` only to update the generated files in `results/`.
+The first command rebuilds the tables and charts in memory and checks them against the published files. The second recomputes the 18 numeric answers and four box-order optima. Neither command sends requests, needs a key or installs anything. For 11 regression tests, run `python -m unittest`. Use `python analyze.py --write` only to update the generated files in `results/`.
 
 - [Original math and optimization prompts](data/tasks.json) and [answer key](data/answers.json)
 - [Sanitized observations](data/observations.csv): 114 attempts, including follow-ups, repeated prompts and one missing response. **Not 114 independent problems.**

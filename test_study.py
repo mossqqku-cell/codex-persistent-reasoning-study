@@ -1,7 +1,7 @@
 """Regression checks for the released observations. Run with python -m unittest."""
 import unittest
 
-from analyze import ROOT, analyze, read_data, sign_test
+from analyze import ROOT, analyze, candidate_effects, read_data, sign_test
 
 
 class StudyChecks(unittest.TestCase):
@@ -72,6 +72,28 @@ class StudyChecks(unittest.TestCase):
         hints = report['candidate_checks']
         self.assertEqual([hints[a]['more_tokens_with_false_candidate'] for a in 'MCP'], [3, 2, 4])
         self.assertEqual((hints['P']['mean_true_tokens'], hints['P']['mean_false_tokens']), (811.5, 1003))
+
+    def test_equal_weight_changes_are_not_changes_in_totals(self):
+        _, report = self.run_analysis()
+        hints = report['candidate_checks']
+        for a, equal, pooled, p in [('M', 29.248296, 17.033853, 0.625),
+                                    ('C', -1.967972, -13.237519, 1.0),
+                                    ('P', 19.83018, 23.598275, 0.125)]:
+            self.assertEqual(hints[a]['equal_weight_change_pct'], equal)
+            self.assertEqual(hints[a]['pooled_change_pct'], pooled)
+            self.assertEqual(hints[a]['two_sided_sign_p'], p)
+            self.assertEqual(hints[a]['pairs'], 4)
+        self.assertEqual(hints['P']['total_true_tokens'], 3246)
+        self.assertEqual(hints['P']['total_false_tokens'], 4012)
+
+    def test_offset_and_geometric_weighting(self):
+        # With the +1 offset the ratios are 2, 1/2, 1, 1. They cancel in log space.
+        tokens = {'A2T': {'P': 0}, 'A2W': {'P': 1}, 'B2T': {'P': 99}, 'B2W': {'P': 49},
+                  'E2T': {'P': 0}, 'E2W': {'P': 0}, 'F2T': {'P': 1}, 'F2W': {'P': 1}}
+        result = candidate_effects(tokens, 'P')
+        self.assertEqual(result['equal_weight_change_pct'], 0)
+        self.assertEqual(result['pooled_change_pct'], -49)
+        self.assertEqual(result['more_tokens_with_false_candidate'], 1)
 
     def test_feedback_shares_one_root_per_arm_and_task(self):
         _, report = self.run_analysis()
